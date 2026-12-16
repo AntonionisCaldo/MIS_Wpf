@@ -1,6 +1,6 @@
 namespace MisWpf.Exam
 {
-    /// <summary>Уточнение, которое появляется при выборе варианта с отклонением.</summary>
+    
     public class DetailDef
     {
         public string[]? Sides { get; init; }
@@ -15,11 +15,10 @@ namespace MisWpf.Exam
         public double? High { get; init; }
         public string Default { get; init; } = "";
         public string Hint { get; init; } = "";
-        /// <summary>Свободный ввод (например АД "120/80") без проверки на норму.</summary>
         public bool FreeText { get; init; }
     }
 
-    /// <summary>Один критерий осмотра. Первый вариант в Options — всегда норма.</summary>
+    
     public class CriterionDef
     {
         public string Id { get; init; } = "";
@@ -36,10 +35,7 @@ namespace MisWpf.Exam
         public CriterionDef[] Criteria { get; init; } = Array.Empty<CriterionDef>();
     }
 
-    /// <summary>
-    /// Описание всех разделов осмотра. Добавить критерий = добавить строку сюда
-    /// (и, если нужно сохранить его в отдельное поле БД, — строчку в ExamMapper).
-    /// </summary>
+    
     public static class ExamCatalog
     {
         private static readonly string[] S3 = { "справа", "слева", "с обеих сторон" };
