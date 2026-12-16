@@ -4,10 +4,10 @@ using ЦРБ_и_все_все_все.Классы;
 
 namespace MisWpf.Services
 {
-    /// <summary>
-    /// Заказ для лаборанта. По требованиям лаборант видит только ФИО, возраст, номер
-    /// (истории болезни или поступления) и список показателей — больше ничего о пациенте.
-    /// </summary>
+  
+  // Заказ для лаборанта. По требованиям лаборант видит только ФИО, возраст, номер
+  // (истории болезни или поступления) и список показателей — больше ничего о пациенте.
+  
     public class LabWorkItem
     {
         public LabOrder Order { get; init; } = null!;
@@ -90,7 +90,7 @@ namespace MisWpf.Services
             }
         }
 
-        /// <summary>Сохраняет введённые значения. complete = true закрывает заказ; после этого изменить ничего нельзя.</summary>
+        //Сохраняет введённые значения. complete = true закрывает заказ; после этого изменить ничего нельзя.
         public static async Task SaveAsync(int orderId, IReadOnlyDictionary<int, (string Result, string? Comment)> values, bool complete)
         {
             await using var db = Db.Create();
@@ -123,7 +123,7 @@ namespace MisWpf.Services
             await db.SaveChangesAsync();
         }
 
-        /// <summary>Норма с учётом пола; null, если для показателя нормы нет (качественные показатели).</summary>
+        //Норма с учётом пола; null, если для показателя нормы нет (качественные показатели).
         public static (decimal Low, decimal High)? Range(LabParameter p, bool female)
         {
             decimal? lo = female && p.RefLowFemale.HasValue ? p.RefLowFemale : p.RefLow;
@@ -133,7 +133,7 @@ namespace MisWpf.Services
             return (lo.Value, hi.Value);
         }
 
-        /// <summary>"↑", "↓" или "" для введённого значения.</summary>
+        //"↑", "↓" или "" для введённого значения.
         public static string Flag(LabParameter p, bool female, string? value)
         {
             var r = Range(p, female);
