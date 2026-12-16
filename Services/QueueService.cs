@@ -6,7 +6,7 @@ namespace MisWpf.Services
 {
     public enum QueueStage { Waiting, Examining, WaitingResults, ReadyForDecision, Returned }
 
-    /// <summary>Поступление в очереди приёмного отделения со всем, что нужно для карточки.</summary>
+    // Поступление в очереди приёмного отделения со всем, что нужно для карточки.
     public class QueueItem
     {
         public Admission Admission { get; init; } = null!;
@@ -134,7 +134,7 @@ namespace MisWpf.Services
             return new ShiftStats { Total = total, Hospitalized = hosp, Refused = refused };
         }
 
-        /// <summary>Клинические отделения, куда можно направить из приёмного, и сколько в них сейчас пациентов.</summary>
+        // Клинические отделения, куда можно направить из приёмного, и сколько в них сейчас пациентов.
         public static async Task<List<(Department Dept, int Patients)>> LoadDepartmentsAsync()
         {
             var clinical = new[]
