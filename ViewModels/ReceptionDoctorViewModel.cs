@@ -8,7 +8,7 @@ using ЦРБ_и_все_все_все.Классы;
 
 namespace MisWpf.ViewModels
 {
-    /// <summary>Рабочий стол врача приёмного отделения.</summary>
+    // Рабочий стол врача приёмного отделения.
     public class ReceptionDoctorViewModel : ObservableObject
     {
         private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
@@ -112,7 +112,7 @@ namespace MisWpf.ViewModels
 
         public void Stop() => _timer.Stop();
 
-        // ================= Верхняя панель =================
+        // ========= Верхняя панель ==============
         public string Clock { get => _clock; set => Set(ref _clock, value); }
         public int ShiftTotal { get => _shiftTotal; set => Set(ref _shiftTotal, value); }
         public int ShiftHosp { get => _shiftHosp; set => Set(ref _shiftHosp, value); }
@@ -120,7 +120,7 @@ namespace MisWpf.ViewModels
         public int ActiveCount => _cards.Count;
         public string ThresholdsText => $"жёлтый от {AppConfig.WarnMinutes} мин · красный от {AppConfig.CriticalMinutes} мин";
 
-        // ================= Очередь =================
+        // ============ Очередь ===========
         private async Task OnTickAsync()
         {
             var now = DateTime.UtcNow;
@@ -227,7 +227,7 @@ namespace MisWpf.ViewModels
             RaiseHeader();
         }
 
-        // ================= Выбранный пациент =================
+        // =========== Выбранный пациент =================
         public QueueCardVm? Selected
         {
             get => _selected;
@@ -282,7 +282,7 @@ namespace MisWpf.ViewModels
                 nameof(ArrivalCare), nameof(ArrivalTime), nameof(ArrivalSource), nameof(ArrivalNumber));
         }
 
-        // ================= Шаги =================
+        // ===================== Шаги ===========
         public int CurrentStep => Exam?.Step ?? 1;
         public bool IsStep1 => Exam != null && CurrentStep == 1;
         public bool IsStep2 => Exam != null && CurrentStep == 2;
@@ -309,7 +309,7 @@ namespace MisWpf.ViewModels
             RaiseMany(nameof(Allergy), nameof(NoAllergyInfo));
         }
 
-        // ================= Исследования =================
+        // ============= Исследования =========================
         public bool HasOrders => Orders.Count > 0;
         public bool NoOrders => Orders.Count == 0;
 
@@ -437,7 +437,7 @@ namespace MisWpf.ViewModels
             catch (Exception ex) { Ui.ShowError("Не удалось отправить направление", ex); }
         }
 
-        // ================= Решение =================
+        // ====================== Решение ==========================
         public bool IsHospDecision => Exam?.Decision == DecisionKind.Hospitalize;
         public bool IsRefuseDecision => Exam?.Decision == DecisionKind.NotNeeded;
         public bool IsTransferDecision => Exam?.Decision == DecisionKind.TransferOut;
