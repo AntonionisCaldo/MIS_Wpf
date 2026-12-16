@@ -4,7 +4,7 @@ namespace MisWpf.Infrastructure
 {
     public static class Ui
     {
-        /// <summary>Короткое уведомление внизу окна. Окно-оболочка подписывается на это событие.</summary>
+        //Короткое уведомление внизу окна. Окно-оболочка подписывается на это событие.
         public static event Action<string>? ToastRequested;
 
         public static void Toast(string message) => ToastRequested?.Invoke(message);
