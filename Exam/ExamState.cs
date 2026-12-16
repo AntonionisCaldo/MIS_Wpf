@@ -4,10 +4,7 @@ namespace MisWpf.Exam
 {
     public enum DecisionKind { None, Hospitalize, NotNeeded, TransferOut, Observe }
 
-    /// <summary>
-    /// Всё, что врач заполнил по одному поступлению. Живёт в памяти, пока не принято решение
-    /// (тогда сохраняется в БД через InspectionService).
-    /// </summary>
+    
     public class ExamState : ObservableObject
     {
         private string _complaint = "";
@@ -50,7 +47,7 @@ namespace MisWpf.Exam
         public bool Step1Done => !string.IsNullOrWhiteSpace(Complaint) && Anamnesis.Filled > 0;
         public bool Step2Done => Objective.All(s => s.Filled > 0);
 
-        /// <summary>Аллергия, отмеченная в анамнезе жизни.</summary>
+        //Аллергия, отмеченная в анамнезе жизни.
         public string AllergyNote
         {
             get
