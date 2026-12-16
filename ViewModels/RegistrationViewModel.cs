@@ -23,7 +23,7 @@ namespace MisWpf.ViewModels
         public string Status { get; init; } = "";
     }
 
-    /// <summary>Оформление поступления: поиск или регистрация пациента, данные поступления, первичные назначения.</summary>
+    // Оформление поступления: поиск или регистрация пациента, данные поступления, первичные назначения.
     public class RegistrationViewModel : ObservableObject
     {
         private readonly DispatcherTimer _searchDelay = new() { Interval = TimeSpan.FromMilliseconds(400) };
@@ -141,7 +141,7 @@ namespace MisWpf.ViewModels
             ? $"Пациент: {SelectedPatient.Fio}"
             : IsNewPatient ? "Новый пациент" : "Пациент не выбран";
 
-        // ---------- Новый пациент ----------
+        // ------------ Новый пациент ------------------
         public bool IsUnknown { get => _isUnknown; set => Set(ref _isUnknown, value); }
         public string FullName { get => _fullName; set => Set(ref _fullName, value); }
         public DateTime? BirthDate { get => _birthDate; set => Set(ref _birthDate, value); }
@@ -166,7 +166,7 @@ namespace MisWpf.ViewModels
         public string SmpDiagnosis { get => _smpDiagnosis; set => Set(ref _smpDiagnosis, value); }
         public string ProvidedCare { get => _providedCare; set => Set(ref _providedCare, value); }
 
-        // ---------- Сохранение ----------
+        // ------------- Сохранение ---------------------------
         private async Task SaveAsync()
         {
             if (!HasPatient) { Ui.Info("Найдите пациента в базе или нажмите «Новый пациент»."); return; }
