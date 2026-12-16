@@ -3,7 +3,7 @@ using MisWpf.Infrastructure;
 
 namespace MisWpf.ViewModels
 {
-    /// <summary>Переключатель-кнопка с выбором (профиль анализов, источник поступления, причина отказа и т.п.).</summary>
+    // Переключатель-кнопка с выбором (профиль анализов, источник поступления, причина отказа и т.п.).
     public class ChoiceVm : ObservableObject
     {
         private bool _isSelected;
@@ -20,14 +20,14 @@ namespace MisWpf.ViewModels
             PickCommand = new RelayCommand(() => pick(this));
         }
 
-        /// <summary>Группа «выбрать один».</summary>
+        //Группа «выбрать один
         public static void SelectSingle(IEnumerable<ChoiceVm> all, ChoiceVm picked)
         {
             foreach (var c in all) c.IsSelected = ReferenceEquals(c, picked);
         }
     }
 
-    /// <summary>Маленькая метка с текстом и видом (ok / wait / flag / neutral) — для карточек.</summary>
+    // Маленькая метка с текстом и видом (ok / wait / flag / neutral) для карточек.
     public class TagVm
     {
         public string Text { get; init; } = "";
