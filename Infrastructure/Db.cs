@@ -3,11 +3,11 @@ using ЦРБ_и_все_все_все.Классы;
 
 namespace MisWpf.Infrastructure
 {
-    /// <summary>
-    /// Подключение к той же базе, что и у WinForms-приложения.
-    /// Модель (папка Model) скопирована из WinForms-проекта без изменений,
-    /// миграции здесь НЕ создаются и НЕ применяются: схемой по-прежнему управляет WinForms-проект.
-    /// </summary>
+   
+   // Подключение к той же базе, что и у WinForms-приложения.
+   // Модель (папка Model) скопирована из WinForms-проекта без изменений,
+   // миграции здесь НЕ создаются и НЕ применяются: схемой по-прежнему управляет WinForms-проект.
+   
     public static class Db
     {
         private static DbContextOptions<MisDbContext>? _options;
