@@ -48,10 +48,10 @@ namespace MisWpf.Services
             _ => "Исследование"
         };
 
-        /// <summary>Пометка, по которой отличаем направление (без файла) от загруженного снимка.</summary>
+        // Пометка, по которой отличаем направление (без файла) от загруженного снимка.
         public const string DirectionMark = "(направление)";
 
-        /// <summary>Создаёт заказ в лабораторию. Возвращает null, если ни один код не найден в справочнике.</summary>
+        // Создаёт заказ в лабораторию. Возвращает null, если ни один код не найден в справочнике.
         public static async Task<LabOrder?> CreateLabOrderAsync(MisDbContext db, string patientId, IEnumerable<string> codes, int? hospitalizationId = null)
         {
             var codeList = codes.Distinct().ToList();
@@ -74,11 +74,10 @@ namespace MisWpf.Services
             return order;
         }
 
-        /// <summary>
-        /// Направление на инструментальное исследование. Отдельной таблицы для направлений в БД нет,
-        /// поэтому создаём запись Attachments без файла со статусом Draft («назначено»).
-        /// Когда исследование выполнено — статус Finalized и заключение в InterpretationText.
-        /// </summary>
+       
+        // Направление на инструментальное исследование. Отдельной таблицы для направлений в БД нет, поэтому создаём запись Attachments без файла со статусом Draft («назначено»).
+        // Когда исследование выполнено — статус Finalized и заключение в InterpretationText.
+        
         public static Attachment CreateInstrumental(MisDbContext db, string patientId, int admissionId, AttachmentType type)
         {
             var a = new Attachment
@@ -113,7 +112,7 @@ namespace MisWpf.Services
             await db.SaveChangesAsync();
         }
 
-        /// <summary>Отметить инструментальное исследование выполненным (пока у ЭКГ/рентгена нет своего рабочего места).</summary>
+        // Отметить инструментальное исследование выполненным (пока у ЭКГ/рентгена нет своего рабочего места).
         public static async Task CompleteInstrumentalAsync(int attachmentId, string conclusion)
         {
             await using var db = Db.Create();
