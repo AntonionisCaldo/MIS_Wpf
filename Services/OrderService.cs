@@ -4,7 +4,7 @@ using ЦРБ_и_все_все_все.Классы;
 
 namespace MisWpf.Services
 {
-    /// <summary>Набор лабораторных показателей, который назначается одной кнопкой.</summary>
+    // Набор лабораторных показателей, который назначается одной кнопкой.
     public class LabProfile
     {
         public string Name { get; init; } = "";
@@ -19,7 +19,7 @@ namespace MisWpf.Services
 
     public static class OrderService
     {
-        /// <summary>Профили по кодам показателей из таблицы LabParameters.</summary>
+        // Профили по кодам показателей из таблицы LabParameters.
         public static readonly LabProfile[] Profiles =
         {
             new() { Name = "ОАК", Codes = new[] { "HGB", "RBC", "CP", "HCT", "PLT", "WBC", "ESR", "NEUT_P", "NEUT_S", "EOS", "LYM", "MON", "BASO" } },
