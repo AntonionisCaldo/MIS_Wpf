@@ -56,7 +56,7 @@ namespace MisWpf.Services
             return await q.OrderBy(p => p.FullName).Take(40).ToListAsync();
         }
 
-        /// <summary>Создаёт (при необходимости) пациента, поступление и назначения — одной транзакцией.</summary>
+        // Создаёт (при необходимости) пациента, поступление и назначения - одной транзакцией.
         public static async Task<int> RegisterAsync(RegistrationRequest r)
         {
             await using var db = Db.Create();
