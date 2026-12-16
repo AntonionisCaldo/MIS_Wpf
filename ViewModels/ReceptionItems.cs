@@ -6,7 +6,7 @@ using ЦРБ_и_все_все_все.Классы;
 
 namespace MisWpf.ViewModels
 {
-    /// <summary>Карточка пациента в очереди приёмного отделения.</summary>
+    // Карточка пациента в очереди приёмного отделения.
     public class QueueCardVm : ObservableObject
     {
         private bool _isSelected;
