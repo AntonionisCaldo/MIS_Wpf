@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace MisWpf.Infrastructure
 {
-    /// <summary>Настройки из appsettings.json (строка подключения и пороги таймеров).</summary>
+    // Настройки из appsettings.json (строка подключения и пороги таймеров).
     public static class AppConfig
     {
         public static string ConnectionString { get; private set; } = "";
