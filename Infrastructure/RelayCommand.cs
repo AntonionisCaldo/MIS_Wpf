@@ -26,7 +26,7 @@ namespace MisWpf.Infrastructure
         public void Execute(object? parameter) => _execute(parameter);
     }
 
-    /// <summary>Команда для асинхронных действий: не даёт запустить повторно, пока идёт выполнение, и показывает ошибки.</summary>
+    // Команда для асинхронных действий: не даёт запустить повторно, пока идёт выполнение, и показывает ошибки.
     public class AsyncRelayCommand : ICommand
     {
         private readonly Func<Task> _execute;
