@@ -5,7 +5,7 @@ using MisWpf.Infrastructure;
 
 namespace MisWpf.Exam
 {
-    /// <summary>Вариант ответа в критерии (кнопка).</summary>
+    //Вариант ответа в критерии (кнопка).
     public class OptionVm : ObservableObject
     {
         private bool _isSelected;
@@ -23,7 +23,7 @@ namespace MisWpf.Exam
         }
     }
 
-    /// <summary>Маленький переключатель в уточнении (сторона или вариант).</summary>
+    //Маленький переключатель в уточнении (сторона или вариант).
     public class SmallOptionVm : ObservableObject
     {
         private bool _isSelected;
@@ -57,7 +57,7 @@ namespace MisWpf.Exam
         public ObservableCollection<SmallOptionVm> Sides { get; } = new();
         public ObservableCollection<SmallOptionVm> Chips { get; } = new();
 
-        /// <summary>Вызывается при любом изменении — раздел пересчитывает итог.</summary>
+        //Вызывается при любом изменении — раздел пересчитывает итог.
         public event Action? Changed;
 
         public CriterionVm(CriterionDef def)
@@ -145,10 +145,10 @@ namespace MisWpf.Exam
         public bool IsFilled => IsNumber ? !string.IsNullOrWhiteSpace(_numberValue) : _selectedIndex >= 0;
         public bool IsAbnormal => IsNumber ? NumberOutOfRange : _selectedIndex > 0;
 
-        /// <summary>Выбранный вариант текстом ("" если не выбран).</summary>
+        // Выбранный вариант текстом ("" если не выбран).
         public string Value => IsNumber ? (_numberValue ?? "").Trim() : (_selectedIndex >= 0 ? Def.Options[_selectedIndex] : "");
 
-        /// <summary>Значение вместе с уточнениями: "влажные, мелкопузырчатые, справа".</summary>
+        //Значение вместе с уточнениями: "влажные, мелкопузырчатые, справа".
         public string ValueWithDetails
         {
             get
@@ -163,14 +163,14 @@ namespace MisWpf.Exam
             }
         }
 
-        /// <summary>Фраза для протокола: "Хрипы: влажные, мелкопузырчатые, справа".</summary>
+        // Фраза для протокола: "Хрипы: влажные, мелкопузырчатые, справа".
         public string Phrase => IsFilled ? (IsNumber ? $"{Label} {ValueWithDetails}" : $"{Label}: {ValueWithDetails}") : "";
 
         public void Pick(int index) => SelectedIndex = SelectedIndex == index ? -1 : index;
 
         public void SetNormal()
         {
-            if (IsFilled) return; // уже отмеченное не трогаем
+            if (IsFilled) return; // уже отмеченное 
             if (IsNumber) NumberValue = Def.Number!.Default;
             else SelectedIndex = 0;
         }
@@ -234,7 +234,7 @@ namespace MisWpf.Exam
         public int Filled => Criteria.Count(c => c.IsFilled);
         public int Abnormal => Criteria.Count(c => c.IsFilled && c.IsAbnormal);
 
-        /// <summary>empty / ok / warn — для цвета значка.</summary>
+        // empty / ok / warn — для цвета значка.
         public string BadgeKind => Filled == 0 ? "empty" : Abnormal > 0 ? "warn" : "ok";
 
         public string Badge => Filled == 0
