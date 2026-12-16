@@ -2,7 +2,7 @@ using ЦРБ_и_все_все_все.Классы;
 
 namespace MisWpf.Infrastructure
 {
-    /// <summary>Текущий вошедший сотрудник.</summary>
+    // Текущий вошедший сотрудник.
     public static class Session
     {
         public static Employee? Employee { get; set; }
@@ -10,7 +10,7 @@ namespace MisWpf.Infrastructure
         public static string EmployeeId => Employee?.EmployeeId ?? "";
         public static string EmployeeName => Employee?.FullName ?? "";
 
-        /// <summary>Начало текущих дежурных суток (с 8:00 до 8:00), в UTC.</summary>
+        // Начало текущих дежурных суток (с 8:00 до 8:00), в UTC.
         public static DateTime ShiftStartUtc
         {
             get
