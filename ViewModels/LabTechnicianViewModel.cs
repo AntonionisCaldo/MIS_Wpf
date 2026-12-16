@@ -91,7 +91,7 @@ namespace MisWpf.ViewModels
         public List<ParamRowVm> Rows { get; init; } = new();
     }
 
-    /// <summary>Рабочий стол лаборанта.</summary>
+    // Рабочий стол лаборанта.
     public class LabTechnicianViewModel : ObservableObject
     {
         private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
