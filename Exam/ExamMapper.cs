@@ -3,12 +3,8 @@ using ЦРБ_и_все_все_все.Классы.PrimaryInspectionData;
 
 namespace MisWpf.Exam
 {
-    /// <summary>
-    /// Переносит заполненный осмотр в существующие таблицы БД (те же, что пишет WinForms-приложение).
-    /// В эти поля WinForms записывает готовые фрагменты текста протокола, поэтому и здесь пишем фразы.
-    /// Критериев, для которых в таблицах нет отдельного поля (например, фотореакция или поза Ромберга),
-    /// фразы складываются в поля-описания (NeuroDesc, MentalDesc, Notes).
-    /// </summary>
+   // Переносит заполненный осмотр в существующие таблицы БД (те же, что пишет WinForms-приложение).
+   
     public static class ExamMapper
     {
         private static string P(SectionVm s, string id)
@@ -44,7 +40,6 @@ namespace MisWpf.Exam
             };
         }
 
-        /// <summary>Помощь в ПО + исход (для отказа/перевода — причина и рекомендации, отдельных полей для них в БД пока нет).</summary>
         private static string BuildCareText(ExamState e)
         {
             var parts = new List<string>();
