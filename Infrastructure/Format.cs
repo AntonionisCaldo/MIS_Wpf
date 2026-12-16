@@ -36,7 +36,6 @@ namespace MisWpf.Infrastructure
             return g.StartsWith("ж") || g == "female" || g == "f";
         }
 
-        /// <summary>Номер поступления. Отдельного поля в БД пока нет, поэтому показываем Id записи.</summary>
         public static string AdmissionNumber(int admissionId) => "П-" + admissionId;
 
         public static string Elapsed(TimeSpan t)
