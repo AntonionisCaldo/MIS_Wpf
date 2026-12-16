@@ -7,10 +7,10 @@ namespace MisWpf.Services
 {
     public static class InspectionService
     {
-        /// <summary>
-        /// Сохраняет первичный осмотр и решение по поступлению.
-        /// Возвращает текст для уведомления.
-        /// </summary>
+        
+        // Сохраняет первичный осмотр и решение по поступлению.
+        // Возвращает текст для уведомления.
+        
         public static async Task<string> SaveDecisionAsync(ExamState exam)
         {
             if (exam.Decision == DecisionKind.None || exam.Decision == DecisionKind.Observe)
@@ -99,10 +99,9 @@ namespace MisWpf.Services
             return message;
         }
 
-        /// <summary>
-        /// Пациент, которого вернул заведующий: направить в другое отделение (та же история болезни)
-        /// или оформить отказ.
-        /// </summary>
+        
+        // Пациент, которого вернул заведующий: направить в другое отделение (та же история болезни) или оформить отказ.
+        
         public static async Task<string> ResolveReturnedAsync(ExamState exam, int rejectedHospitalizationId)
         {
             await using var db = Db.Create();
@@ -144,7 +143,7 @@ namespace MisWpf.Services
             return message;
         }
 
-        /// <summary>Номер истории болезни в том же формате, что и в WinForms-версии: "N:ГГГГ".</summary>
+        // Номер истории болезни в том же формате, что и в WinForms-версии: "N:ГГГГ"
         private static async Task<string> NextRecordNumberAsync(MisDbContext db)
         {
             int year = DateTime.UtcNow.Year;
