@@ -4,7 +4,7 @@ using System.Windows.Data;
 
 namespace MisWpf.Infrastructure
 {
-    /// <summary>true → Visible. С параметром "invert" — наоборот. Строка/коллекция/объект: непустое → Visible.</summary>
+    //true → Visible. С параметром "invert" — наоборот. Строка/коллекция/объект: непустое → Visible.
     public class VisibleIfConverter : IValueConverter
     {
         public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
