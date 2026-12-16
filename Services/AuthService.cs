@@ -6,7 +6,7 @@ namespace MisWpf.Services
 {
     public static class AuthService
     {
-        /// <summary>Вход по логину и паролю. Пароль проверяется так же, как в WinForms-приложении (BCrypt).</summary>
+        // Вход по логину и паролю. Пароль проверяется так же, как в WinForms-приложении (BCrypt).
         public static async Task<Employee?> LoginAsync(string login, string password)
         {
             await using var db = Db.Create();
