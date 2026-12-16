@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace MisWpf.Infrastructure
 {
-    /// <summary>Базовый класс для ViewModel: уведомляет интерфейс об изменении свойств.</summary>
+    // Базовый класс для ViewModel: уведомляет интерфейс об изменении свойств.
     public abstract class ObservableObject : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
